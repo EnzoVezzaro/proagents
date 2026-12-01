@@ -130,7 +130,7 @@ jobs:
 
       - name: Comment verdict
         if: always() && steps.changed.outputs.count != '0'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const count = '${{ steps.changed.outputs.count }}';
