@@ -1078,6 +1078,10 @@ If it saves you time, consider supporting development:
 
 Donations support maintenance, new professional profiles, benchmark suites, harness adapters and context frameworks.
 
+### Company sponsorship
+
+Want your company’s name or logo in this README? See the [monthly README sponsorship tier](https://github.com/sponsors/EnzoVezzaro).
+
 ---
 
 ## License
