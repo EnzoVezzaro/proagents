@@ -4,7 +4,7 @@
 
 version: 2
 updates:
-  # npm: production + tooling deps, weekly
+  # npm: the CLI and Studio share one root manifest and lockfile
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -13,18 +13,10 @@ updates:
       npm-tooling:
         applies-to: version-updates
         dependency-type: "development"
+        # Review major toolchain and runtime-floor changes independently.
+        update-types: ["minor", "patch"]
     labels:
       - "dependencies"
-    open-pull-requests-limit: 5
-
-  # Studio SPA (registry frontend)
-  - package-ecosystem: "npm"
-    directory: "/web"
-    schedule:
-      interval: "weekly"
-    labels:
-      - "dependencies"
-      - "studio"
     open-pull-requests-limit: 5
 
   # GitHub Actions

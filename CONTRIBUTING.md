@@ -19,6 +19,13 @@ npm run build && npm test
   whole VitePress site (app island + docs) on :5173; `npm run site:build`
   must pass
 
+## Dependency updates
+
+The CLI and Studio share the root npm manifest and lockfile. Keep Node 20 in the
+test matrix when updating the toolchain. The VitePress-scoped DocSearch override
+keeps its CSS and JavaScript on the same React-19-compatible release. Remove the
+override once VitePress already resolves a compatible DocSearch version.
+
 ## Project rules
 
 1. **The question engine is deterministic.** Same knowledge state → same questions,

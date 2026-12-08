@@ -106,5 +106,11 @@
     "vite": "^5.4.11",
     "vitepress": "^1.6.0",
     "vitest": "^3.2.3"
+  },
+  "overrides": {
+    "vitepress": {
+      "@docsearch/css": "3.9.0",
+      "@docsearch/js": "3.9.0"
+    }
   }
 }
