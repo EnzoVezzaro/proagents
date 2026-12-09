@@ -53,7 +53,7 @@ jobs:
 
       - name: Extract proposal JSON (crew or profile)
         id: extract
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
@@ -112,7 +112,7 @@ jobs:
           fi
 
       - name: Comment verdict
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const hasJson = '${{ steps.extract.outputs.hasJson }}' === 'true';
@@ -160,7 +160,7 @@ jobs:
 
       - name: Check command & permission
         id: gate
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const comment = (context.payload.comment?.body ?? '').trim();
@@ -183,7 +183,7 @@ jobs:
 
       - name: "No permission → refuse politely"
         if: steps.gate.outputs.command != '' && steps.gate.outputs.allowed == 'false'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.createComment({
@@ -196,7 +196,7 @@ jobs:
       - name: Extract proposal JSON
         if: steps.gate.outputs.allowed == 'true' && steps.gate.outputs.command == 'publish'
         id: extract
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
@@ -244,7 +244,7 @@ jobs:
 
       - name: Refuse invalid /publish
         if: steps.extract.outputs.hasJson != 'true' || steps.validate.outputs.valid == 'false'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const problems = `${{ steps.validate.outputs.problems }}`.trim() || 'no CREW-JSON block found';
@@ -285,7 +285,7 @@ jobs:
 
       - name: Confirm & close
         if: steps.validate.outputs.valid == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const L = [
@@ -312,7 +312,7 @@ jobs:
 
       - name: Close rejected proposal
         if: steps.gate.outputs.allowed == 'true' && steps.gate.outputs.command == 'close'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const reason = (context.payload.comment.body ?? '').replace(/^\s*\/close\b/, '').trim();
